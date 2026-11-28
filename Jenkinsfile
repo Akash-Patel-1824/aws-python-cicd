@@ -13,5 +13,20 @@ pipeline {
                 sh 'python3 app.py'
             }
         }
+
+        stage('Terraform Version') {
+            steps {
+                sh 'terraform -version'
+            }
+        }
+
+        stage('Terraform Validate') {
+            steps {
+                dir('terraform') {
+                    sh 'terraform init -backend=false'
+                    sh 'terraform validate'
+                }
+            }
+        }
     }
 }
