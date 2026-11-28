@@ -1,6 +1,6 @@
 def main():
-    print("Hello from AWS Python CI/CD Pipeline!")
-    print("Python application is running successfully.")
+    print("Hello from Python CI/CD Pipeline!")
+    print("GitHub to Jenkins pipeline is working")
 
 if __name__ == "__main__":
     main()
