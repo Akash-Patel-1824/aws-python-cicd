@@ -1,0 +1,21 @@
+# AWS private keys
+*.pem
+*.key
+
+# AWS credentials
+.aws/
+
+# Terraform files
+terraform/.terraform/
+terraform/terraform.tfstate
+terraform/terraform.tfstate.*
+terraform/terraform.tfvars
+terraform/terraform.tfvars.json
+terraform/crash.log
+
+# Terraform plans
+terraform/*.tfplan
+
+# Backup files
+*.backup
+*.bak
