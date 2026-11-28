@@ -4,28 +4,20 @@ pipeline {
     stages {
         stage('GitHub') {
             steps {
-                echo 'Code downloaded from GitHub'
+                echo 'Downloading Python code'
+                checkout scm
+            }
+        }
+
+        stage('Install Python') {
+            steps {
+                sh 'python3 --version'
             }
         }
 
         stage('Run Python') {
             steps {
                 sh 'python3 app.py'
-            }
-        }
-
-        stage('Terraform Version') {
-            steps {
-                sh 'terraform -version'
-            }
-        }
-
-        stage('Terraform Validate') {
-            steps {
-                dir('terraform') {
-                    sh 'terraform init -backend=false'
-                    sh 'terraform validate'
-                }
             }
         }
     }
